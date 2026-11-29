@@ -20,6 +20,7 @@ navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', ()
 const menuItems = [
   { name: 'Frango', category: 'tradicionais', description: 'Frango dourado na churrasqueira, preparado na hora.', image: 'https://img.magnific.com/fotos-premium/espetos-de-frango-em-palitos-de-madeira_84130-7062.jpg?semt=ais_hybrid&w=1200&q=90', alt: 'Espetos de frango grelhados em palitos de madeira' },
   { name: 'Carne', category: 'tradicionais', description: 'Carne grelhada na brasa com o sabor clássico do churrasco.', image: 'https://i.pinimg.com/originals/53/46/08/534608006dc7065eb50853b7072cbac4.jpg', alt: 'Espeto de carne assado na churrasqueira' },
+  { name: 'Calabresa com queijo coalho', category: 'especiais', description: 'Linguiça calabresa Aurora e queijo coalho, dourados juntos na brasa.', image: 'assets/images/espetinho-calabresa-queijo-coalho.jpg', alt: 'Espetos de linguiça calabresa Aurora intercalada com queijo coalho', fullImage: true },
   { name: 'Linguiça', category: 'tradicionais', description: 'Linguiça tostada na churrasqueira até ficar douradinha.', image: 'https://swiftbr.vteximg.com.br/arquivos/ids/208733/617742-espetinho-de-linguica-apimentada_rec.jpg?v=638870717798600000', alt: 'Espetinho de lingui\u00e7a apimentada' },
   { name: 'Tulipa', category: 'tradicionais', description: 'Tulipa de frango assada na brasa até ficar bem dourada.', image: 'https://i.pinimg.com/originals/e5/ea/da/e5eada7b1bbd041cc69977af8adfbc19.jpg', alt: 'Tulipas de frango assadas na churrasqueira' },
   { name: 'Queijo coalho', category: 'tradicionais', description: 'Queijo coalho dourado, um clássico para acompanhar a brasa.', image: 'https://static.itdg.com.br/images/640-400/aefec7ca405f4e24942f089b26fb15cf/queijo-coalho-na-airfryer.jpg', alt: 'Queijo coalho dourado' },
@@ -27,13 +28,16 @@ const menuItems = [
   { name: 'Lombo suíno', category: 'tradicionais', description: 'Lombo suíno assado na brasa, com exterior dourado.', image: 'https://chefpvshow.com.br/wp-content/uploads/2026/03/espetinho-suino-com-abacaxi-1-1-1024x683.png', alt: 'Espetinho de lombo suíno assado' },
   { name: 'Pão de alho', category: 'acompanhamentos', description: 'Pão de alho tostado na brasa para acompanhar seu espeto.', image: 'https://static.itdg.com.br/images/640-400/bdf5859e802e5edf6c66d25f4927b2bc/shutterstock-1658158945.jpg', alt: 'Pão de alho tostado' },
   { name: 'Kafta com queijo', category: 'especiais', description: 'Kafta com queijo, combinação especial listada no cardápio da casa.', image: 'https://conteudo.imguol.com.br/c/entretenimento/b5/2021/12/30/kafta-recheada---vai-ter-churras-1640900824021_v2_750x421.jpg', alt: 'Kafta recheada com queijo' },
+  { name: 'Kafta Cuiabana', category: 'especiais', description: 'Filé mignon suíno, calabresa defumada Aurora, carne moída bovina e queijo coalho.', image: 'assets/images/kafta-cuiabana.jpg', alt: 'Espetos de Kafta Cuiabana grelhados na brasa', featured: true, fullImage: true },
   { name: 'Misto: carne e linguiça', category: 'especiais', description: 'Carne e linguiça reunidas em uma combinação feita na brasa.', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB2VJbnL5eNRDTVO-9cenbschcrP9TUz21tKkmrl2m_VuaYRRF_Gc1xcnl&s=10', alt: 'Espeto misto de carne e linguiça' },
   { name: 'Misto: carne, frango e linguiça', category: 'especiais', description: 'Três sabores no mesmo misto: carne, frango e linguiça.', image: 'https://www.qdeliciaespeto.com.br/loja/wp-content/uploads/2016/10/misto.jpg', alt: 'Espeto misto de carne, frango e linguiça' },
-  { name: 'Medalhão de carne', category: 'especiais', description: 'Medalhão preparado na brasa, listado entre as opções especiais.', image: 'https://comofazerespetinhos.com/wp-content/uploads/2026/02/espetinho-de-medalhao-com-bacon.webp', alt: 'Espetinho de medalhão de carne' },
-  { name: 'Medalhão de frango', category: 'especiais', description: 'Medalhão de frango preparado na brasa, uma opção especial da casa.', image: 'https://www.bolonhaclub.com/files/2026/10/medalhao-frango-bacon-brasa.jpg', alt: 'Espetinho de medalhão de frango' }
+  { name: 'Medalhão de carne', category: 'especiais', description: 'Medalhão preparado na brasa, listado entre as opções especiais.', image: 'assets/images/medalhao-carne.jpg?v=20261129h', alt: 'Espetinho de medalhão de carne grelhado na brasa' },
+  { name: 'Medalhão de frango', category: 'especiais', description: 'Medalhão de frango preparado na brasa, uma opção especial da casa.', image: 'https://www.bolonhaclub.com/files/2026/10/medalhao-frango-bacon-brasa.jpg', alt: 'Espetinho de medalhão de frango' },
+  { name: 'Medalhão de linguiça', category: 'especiais', description: 'Medalhão de linguiça preparado na brasa.', image: 'assets/images/medalhao-linguica.jpg', alt: 'Espeto de medalhão de linguiça grelhado na brasa' }
 ].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }));
 const menuGrid = document.querySelector('.menu-grid');
-document.querySelector('.filter-list').innerHTML = '<button class="filter-chip is-active" data-filter="todos" aria-pressed="true">Espetos da casa</button>';
+const allItemsCount = document.querySelector('.filter-chip[data-filter="todos"] span');
+if (allItemsCount) allItemsCount.textContent = String(menuItems.length).padStart(2, '0');
 document.querySelector('.gallery-section')?.remove();
 document.querySelector('.feature-stamp')?.remove();
 const sebastiaoPhoto = document.querySelector('.feature-photo img');
@@ -48,8 +52,8 @@ document.querySelector('.feature-copy').innerHTML = `
   <p class="story-signature">Com carinho,<br><strong>Sebastião Ferreira da Silva</strong></p>
   <a class="text-link" href="#localizacao">VENHA NOS CONHECER <span>↗</span></a>`;
 menuGrid.innerHTML = menuItems.map((item, index) => `
-  <article class="menu-card" data-category="${item.category}" data-reveal>
-    <div class="menu-photo"><img src="${item.image}" alt="${item.alt}" loading="lazy"></div>
+  <article class="menu-card${item.featured ? ' menu-card--new' : ''}" data-category="${item.category}" data-reveal>
+    <div class="menu-photo${item.fullImage ? ' menu-photo--full' : ''}"><img src="${item.image}" alt="${item.alt}" loading="lazy">${item.featured ? '<span class="menu-new-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.6 9.4 21.5 12l-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6L12 2.5Z"/></svg>NOVIDADE NA CASA</span>' : ''}</div>
     <div class="menu-info"><div class="menu-title"><span>${String(index + 1).padStart(2, '0')}</span><h3>${item.name}</h3></div><p>${item.description}</p><div class="menu-foot"><span>${item.category === 'especiais' ? 'COMBINAÇÃO DA CASA' : item.category === 'acompanhamentos' ? 'PRA ACOMPANHAR' : 'ESPETO DA CASA'}</span><b>PREÇO NO LOCAL</b></div></div>
   </article>`).join('');
 document.querySelector('.menu-disclaimer')?.remove();
@@ -176,11 +180,25 @@ document.querySelectorAll('[data-lightbox]').forEach(item => item.addEventListen
   showLightbox(item.dataset.lightbox, item.querySelector('img').alt);
 }));
 document.querySelectorAll('.menu-photo img').forEach(img => {
+  if (img.closest('.menu-photo--full')) return;
   img.tabIndex = 0;
   img.setAttribute('role', 'button');
   img.setAttribute('aria-label', `Ampliar foto: ${img.alt}`);
   img.addEventListener('click', () => showLightbox(img.currentSrc || img.src, img.alt));
   img.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      showLightbox(img.currentSrc || img.src, img.alt);
+    }
+  });
+});
+document.querySelectorAll('.menu-photo--full').forEach(photo => {
+  const img = photo.querySelector('img');
+  photo.tabIndex = 0;
+  photo.setAttribute('role', 'button');
+  photo.setAttribute('aria-label', `Ampliar foto: ${img.alt}`);
+  photo.addEventListener('click', () => showLightbox(img.currentSrc || img.src, img.alt));
+  photo.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       showLightbox(img.currentSrc || img.src, img.alt);
