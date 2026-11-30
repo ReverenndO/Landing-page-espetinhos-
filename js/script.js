@@ -19,7 +19,7 @@ navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', ()
 // ilustrativas por fotografias próprias quando estiverem disponíveis.
 const menuItems = [
   { name: 'Frango', category: 'tradicionais', description: 'Frango dourado na churrasqueira, preparado na hora.', image: 'https://img.magnific.com/fotos-premium/espetos-de-frango-em-palitos-de-madeira_84130-7062.jpg?semt=ais_hybrid&w=1200&q=90', alt: 'Espetos de frango grelhados em palitos de madeira' },
-  { name: 'Carne', category: 'tradicionais', description: 'Carne grelhada na brasa com o sabor clássico do churrasco.', image: 'https://i.pinimg.com/originals/53/46/08/534608006dc7065eb50853b7072cbac4.jpg', alt: 'Espeto de carne assado na churrasqueira' },
+  { name: 'Carne', category: 'tradicionais', description: 'Carne grelhada na brasa com o sabor clássico do churrasco.', image: 'https://i.pinimg.com/originals/53/46/08/534608006dc7065eb50853b7072cbac4.jpg', alt: 'Espeto de carne assado na churrasqueira', bestSeller: true },
   { name: 'Calabresa com queijo coalho', category: 'especiais', description: 'Linguiça calabresa Aurora e queijo coalho, dourados juntos na brasa.', image: 'assets/images/espetinho-calabresa-queijo-coalho.jpg', alt: 'Espetos de linguiça calabresa Aurora intercalada com queijo coalho', fullImage: true },
   { name: 'Linguiça', category: 'tradicionais', description: 'Linguiça tostada na churrasqueira até ficar douradinha.', image: 'https://swiftbr.vteximg.com.br/arquivos/ids/208733/617742-espetinho-de-linguica-apimentada_rec.jpg?v=638870717798600000', alt: 'Espetinho de lingui\u00e7a apimentada' },
   { name: 'Tulipa', category: 'tradicionais', description: 'Tulipa de frango assada na brasa até ficar bem dourada.', image: 'https://i.pinimg.com/originals/e5/ea/da/e5eada7b1bbd041cc69977af8adfbc19.jpg', alt: 'Tulipas de frango assadas na churrasqueira' },
@@ -53,7 +53,7 @@ document.querySelector('.feature-copy').innerHTML = `
   <a class="text-link" href="#localizacao">VENHA NOS CONHECER <span>↗</span></a>`;
 menuGrid.innerHTML = menuItems.map((item, index) => `
   <article class="menu-card${item.featured ? ' menu-card--new' : ''}" data-category="${item.category}" data-reveal>
-    <div class="menu-photo${item.fullImage ? ' menu-photo--full' : ''}"><img src="${item.image}" alt="${item.alt}" loading="lazy">${item.featured ? '<span class="menu-new-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.6 9.4 21.5 12l-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6L12 2.5Z"/></svg>NOVIDADE NA CASA</span>' : ''}</div>
+    <div class="menu-photo${item.fullImage ? ' menu-photo--full' : ''}"><img src="${item.image}" alt="${item.alt}" loading="lazy">${item.featured ? '<span class="menu-new-badge">NOVIDADE NA CASA</span>' : ''}${item.bestSeller ? '<span class="menu-best-seller" aria-label="O mais vendido">O MAIS VENDIDO</span>' : ''}</div>
     <div class="menu-info"><div class="menu-title"><span>${String(index + 1).padStart(2, '0')}</span><h3>${item.name}</h3></div><p>${item.description}</p><div class="menu-foot"><span>${item.category === 'especiais' ? 'COMBINAÇÃO DA CASA' : item.category === 'acompanhamentos' ? 'PRA ACOMPANHAR' : 'ESPETO DA CASA'}</span><b>PREÇO NO LOCAL</b></div></div>
   </article>`).join('');
 document.querySelector('.menu-disclaimer')?.remove();
@@ -72,7 +72,7 @@ document.querySelectorAll('.feature-copy p, .visit-inner p, .footer-bottom span'
     element.innerHTML = element.innerHTML.replaceAll('ESPETOS+QBOM', 'ESPETOS+<span class="brand-inline-plus">QBOM</span>');
   }
 });
-menuGrid.insertAdjacentHTML('beforebegin', '<aside class="promo-callout" data-reveal><span class="promo-spark">✳</span><div><strong>O MELHOR PREÇO DE ESPETO DA REGIÃO</strong><p>Venham conferir!</p></div><span class="promo-spark">✳</span></aside>');
+menuGrid.insertAdjacentHTML('beforebegin', '<aside class="promo-callout" data-reveal><span class="promo-skewer-wrap" aria-hidden="true"><svg viewBox="0 0 64 40"><path class="promo-stick" d="M7 24h51l-5-3m5 3-5 3"/><g class="promo-skewer"><rect class="promo-meat" x="13" y="16" width="12" height="16" rx="4" transform="rotate(-8 19 24)"/><rect class="promo-meat" x="27" y="16" width="12" height="16" rx="4" transform="rotate(5 33 24)"/><rect class="promo-meat" x="41" y="16" width="12" height="16" rx="4" transform="rotate(-6 47 24)"/><path class="promo-grill" d="m16 19 3 3m-3 3 3 3m11-9 3 3m-3 3 3 3m11-9 3 3m-3 3 3 3"/></g></svg></span><div><strong>O MELHOR PREÇO DE ESPETO DA REGIÃO</strong><p>Venham conferir!</p></div><span class="promo-skewer-wrap promo-skewer-wrap--reverse" aria-hidden="true"><svg viewBox="0 0 64 40"><path class="promo-stick" d="M7 24h51l-5-3m5 3-5 3"/><g class="promo-skewer"><rect class="promo-meat" x="13" y="16" width="12" height="16" rx="4" transform="rotate(-8 19 24)"/><rect class="promo-meat" x="27" y="16" width="12" height="16" rx="4" transform="rotate(5 33 24)"/><rect class="promo-meat" x="41" y="16" width="12" height="16" rx="4" transform="rotate(-6 47 24)"/><path class="promo-grill" d="m16 19 3 3m-3 3 3 3m11-9 3 3m-3 3 3 3m11-9 3 3m-3 3 3 3"/></g></svg></span></aside>');
 const testimonialSamples = [
   { name: 'Mariana Oliveira', quote: 'Lugar muito bom! Os espetinhos são deliciosos, bem preparados e chegam quentinhos. Dá vontade de voltar sempre. Recomendo demais!' },
   { name: 'Rafael Martins', quote: 'Rapaz, que espetinho bom! Carne macia, bem temperada e aquele sabor de churrasco de verdade. Já virou parada certa quando bate a fome!' },
@@ -218,6 +218,7 @@ const musicPlayButton = document.querySelector('[data-music-play]');
 const musicMuteButton = document.querySelector('[data-music-mute]');
 const musicStatus = document.querySelector('[data-music-status]');
 let musicVolume = 0.7;
+let musicMuted = false;
 let musicAudioContext = null;
 let musicGain = null;
 const prepareMusicAudio = async () => {
@@ -226,7 +227,7 @@ const prepareMusicAudio = async () => {
   if (!musicAudioContext) {
     const context = new AudioContextType();
     const gain = context.createGain();
-    gain.gain.value = musicVolume;
+    gain.gain.value = musicMuted ? 0 : musicVolume;
     const source = context.createMediaElementSource(landingMusic);
     source.connect(gain);
     gain.connect(context.destination);
@@ -234,19 +235,20 @@ const prepareMusicAudio = async () => {
     musicGain = gain;
   }
   if (musicAudioContext.state === 'suspended') await musicAudioContext.resume();
+  landingMusic.muted = false;
   landingMusic.volume = 1;
 };
 const updateMusicControls = () => {
   const playing = !landingMusic.paused;
   musicPlayButton.innerHTML = playing ? '&#9208;' : '&#9654;';
   musicPlayButton.setAttribute('aria-label', playing ? 'Pausar m\u00fasica' : 'Tocar m\u00fasica');
-  musicStatus.textContent = landingMusic.muted ? 'M\u00fasica silenciada' : playing ? 'Tocando agora' : 'Toque para ouvir';
+  musicStatus.textContent = musicMuted ? 'M\u00fasica silenciada' : playing ? 'Tocando agora' : 'Toque para ouvir';
   musicVolumeLabel.textContent = `${Math.round(musicVolume * 100)}%`;
   musicVolumeDown.disabled = musicVolume <= 0;
   musicVolumeUp.disabled = musicVolume >= 1;
-  musicMuteButton.innerHTML = landingMusic.muted ? '&#128263;' : '&#128264;';
-  musicMuteButton.setAttribute('aria-pressed', String(landingMusic.muted));
-  musicMuteButton.setAttribute('aria-label', landingMusic.muted ? 'Ativar som' : 'Silenciar m\u00fasica');
+  musicMuteButton.innerHTML = musicMuted ? '&#128263;' : '&#128264;';
+  musicMuteButton.setAttribute('aria-pressed', String(musicMuted));
+  musicMuteButton.setAttribute('aria-label', musicMuted ? 'Ativar som' : 'Silenciar m\u00fasica');
 };
 musicPlayButton.addEventListener('click', async () => {
   if (landingMusic.paused) {
@@ -256,7 +258,11 @@ musicPlayButton.addEventListener('click', async () => {
   updateMusicControls();
 });
 musicMuteButton.addEventListener('click', () => {
-  landingMusic.muted = !landingMusic.muted;
+  musicMuted = !musicMuted;
+  if (musicGain && musicAudioContext) {
+    musicGain.gain.setTargetAtTime(musicMuted ? 0 : musicVolume, musicAudioContext.currentTime, 0.04);
+    landingMusic.muted = false;
+  } else landingMusic.muted = musicMuted;
   updateMusicControls();
 });
 landingMusic.addEventListener('play', updateMusicControls);
@@ -268,7 +274,7 @@ const musicVolumeLabel = document.querySelector('[data-music-volume]');
 landingMusic.volume = musicVolume;
 const changeMusicVolume = amount => {
   musicVolume = Math.max(0, Math.min(1, Math.round((musicVolume + amount) * 10) / 10));
-  if (musicGain && musicAudioContext) musicGain.gain.setTargetAtTime(musicVolume, musicAudioContext.currentTime, 0.04);
+  if (musicGain && musicAudioContext) musicGain.gain.setTargetAtTime(musicMuted ? 0 : musicVolume, musicAudioContext.currentTime, 0.04);
   else landingMusic.volume = musicVolume;
   updateMusicControls();
 };
